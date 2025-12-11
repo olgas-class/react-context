@@ -20,17 +20,19 @@ export default function Card({ personaggio }) {
         </div>
         <div className="col-md-8">
           <div className="card-body">
-            <div>
-              <button
-                onClick={() =>
-                  isPreferito(personaggio.id)
-                    ? removePreferito(personaggio.id)
-                    : addPreferito(personaggio.id)
-                }
-              >
-                {isPreferito(personaggio.id) ? "Preferito" : "Non preferito"}
-              </button>
-            </div>
+            <button
+              onClick={() =>
+                isPreferito(personaggio.id)
+                  ? removePreferito(personaggio.id)
+                  : addPreferito(personaggio.id)
+              }
+            >
+              {isPreferito(personaggio.id) ? (
+                <i className="bi bi-suit-heart-fill"></i>
+              ) : (
+                <i className="bi bi-suit-heart"></i>
+              )}
+            </button>
             <h5 className="card-title">{name}</h5>
             <p className="card-text">
               <span

@@ -2,21 +2,24 @@ import { createContext, useContext, useState } from "react";
 
 const PreferitiContext = createContext();
 
+// Creo il provider
 function PreferitiProvider({ children }) {
-  const [preferiti, setPreferiti] = useState([1]);
+  const [preferiti, setPreferiti] = useState([]);
 
-  function isPreferito(idPersonaggio) {
-    return preferiti.includes(idPersonaggio);
+  function isPreferito(id) {
+    return preferiti.includes(id);
   }
 
-  function addPreferito(idPersonaggio) {
-    setPreferiti((current) => [...current, idPersonaggio]);
+  function addPreferito(id) {
+    setPreferiti((current) => [...current, id]);
   }
 
-  function removePreferito(idPersonaggio) {
-    setPreferiti((current) => current.filter((id) => id !== idPersonaggio));
+  function removePreferito(id) {
+    setPreferiti((current) => current.filter((prefId) => id !== prefId));
   }
+
   const contextValue = {
+    preferiti,
     isPreferito,
     addPreferito,
     removePreferito,
@@ -28,10 +31,10 @@ function PreferitiProvider({ children }) {
     </PreferitiContext.Provider>
   );
 }
-
+// creo il hook per il consumer
 function usePreferiti() {
   const value = useContext(PreferitiContext);
   return value;
 }
 
-export { PreferitiContext, PreferitiProvider, usePreferiti };
+export { PreferitiProvider, usePreferiti };

@@ -2,18 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import Card from "../components/Card";
 
-export default function Characters() {
-  const [personaggi, setPersonaggi] = useState([]);
-
-  useEffect(() => {
-    fetchPersonaggi();
-  }, []);
-
-  function fetchPersonaggi() {
-    axios.get(`https://rickandmortyapi.com/api/character/`).then((resp) => {
-      setPersonaggi(resp.data.results);
-    });
-  }
+export default function Characters({ personaggi }) {
   return (
     <>
       <div className="container py-5">
